@@ -51,6 +51,7 @@ with pkgs; [
 		rnote			# Graphical Sketcher
 		krita			# Graphical Painter
 		firefox			# Browser
+		freecad			# FreeCAD CAD-IDE
 	# <<<<<<<<<< GUI
 		
 	

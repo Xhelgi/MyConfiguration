@@ -79,6 +79,9 @@ in
 
 services.xserver = {
 	enable = true;
+	deviceSection = ''
+		Option "AccelMethod" "none"
+	'';
 	windowManager.xmonad = {
 		enable = true;
 		enableContribAndExtras = true;
