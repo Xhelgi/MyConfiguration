@@ -4,7 +4,8 @@
 {
 	
 console = {
-	packages = [ pkgs.terminus_font ];
+	useXkbConfig = true;
+    packages = [ pkgs.terminus_font ];
 	font = "ter-v24n";
 	colors = [
 		"1e1e2e" # 0
