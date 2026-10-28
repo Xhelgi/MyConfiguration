@@ -74,7 +74,10 @@ with pkgs; [
 		aider-chat		# AI Client
 		google-cloud-sdk	# Google-SDK for Gemini APIs auth
 	# <<<<<<<< TOOLS	
-	
+
+	# EMACS HELPERS >>>>>>>>
+		emacsPackages.company
+	# <<<<<<<< EMACS HELPERS
 	
 	# BUILD >>>>>>>>
 		gcc					# C compiler + linker (for Rust, Treesitter)
