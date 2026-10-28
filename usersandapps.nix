@@ -64,19 +64,22 @@ with pkgs; [
 		
 	# TOOLS >>>>>>>>
 		emacs-nox		# Editor / Best OS
-		git				# Git
+		git			# Git
 		wget			# Network Access
 		p7zip			# Archivarius
 		bubblewrap		# Sandbox
 		ripgrep			# Search in files (Emacs, nvim Telescope)
-		fd				# Search for files (nvim Telescope)
+		fd			# Search for files (nvim Telescope)
+		
+		aider-chat		# AI Client
+		google-cloud-sdk	# Google-SDK for Gemini APIs auth
 	# <<<<<<<< TOOLS	
 	
 	
 	# BUILD >>>>>>>>
 		gcc					# C compiler + linker (for Rust, Treesitter)
-		gnumake				# make
-		cmake				# build system for C/C++ crates
+		gnumake			# make
+		cmake			# build system for C/C++ crates
 	# <<<<<<<< BUILD
 	
 	
@@ -88,6 +91,12 @@ with pkgs; [
 		clippy			# Biba-Boba
 	# <<<<<<<<< RUST
 
+	# JAVA >>>>>>>>>
+		jdk
+		jdt-language-server
+		maven
+		gradle
+	# <<<<<<<<< JAVA
 ];
 
 
