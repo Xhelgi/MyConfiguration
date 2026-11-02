@@ -39,11 +39,11 @@ environment.systemPackages =
 with pkgs; [
 	
 	# GUI >>>>>>>>>>
-		xst				# Console
-		feh				# Background Picture
+		xst			# Console
+		feh			# Background Picture
 		rofi			# Apps Starter
 		xmobar			# StatusBar
-		ghc				# Haskell Compilator
+		ghc			# Haskell Compilator
 		
 		geany			# Notepad
 		thunar			# File Manager
@@ -56,7 +56,7 @@ with pkgs; [
 		
 	
 	# SYSTEM >>>>>>>
-		brightnessctl	# Brightness Controller
+		brightnessctl		# Brightness Controller
 		sysstat			# iostat/mpstat/pidstat: CPU & Drive & Process stats
 		pciutils		# Utils for PCIe analyse
 	# <<<<<<< SYSTEM
@@ -70,17 +70,17 @@ with pkgs; [
 		bubblewrap		# Sandbox
 		ripgrep			# Search in files (Emacs, nvim Telescope)
 		fd			# Search for files (nvim Telescope)
-		
-		aider-chat		# AI Client
-		google-cloud-sdk	# Google-SDK for Gemini APIs auth
 	# <<<<<<<< TOOLS	
 
 	# EMACS HELPERS >>>>>>>>
 		emacsPackages.company
+		((emacsPackagesFor emacs-nox).emacsWithPackages (epkgs: [
+			epkgs.treesit-grammars.with-all-grammars
+		]))
 	# <<<<<<<< EMACS HELPERS
 	
 	# BUILD >>>>>>>>
-		gcc					# C compiler + linker (for Rust, Treesitter)
+		gcc			# C compiler + linker (for Rust, Treesitter)
 		gnumake			# make
 		cmake			# build system for C/C++ crates
 	# <<<<<<<< BUILD
@@ -89,16 +89,15 @@ with pkgs; [
 	# RUST >>>>>>>>>
 		rustc			# Biba-Boba
 		cargo			# Biba-Boba
-		rust-analyzer	# Biba-Boba
+		rust-analyzer		# Biba-Boba
 		rustfmt			# Biba-Boba
 		clippy			# Biba-Boba
 	# <<<<<<<<< RUST
 
 	# JAVA >>>>>>>>>
-		jdk
-		jdt-language-server
-		maven
-		gradle
+		jdk			# Biba-Boba
+		jdt-language-server	# Biba-Boba
+		gradle			# Biba-Boba
 	# <<<<<<<<< JAVA
 ];
 
@@ -106,14 +105,14 @@ with pkgs; [
 # -------------------Private-User-Apps-------------------
 # =================== ADMIN >>>>>>>>>>>>>>>>>>>>>>>>
 users.users.admin.packages = with pkgs; [
-	keepassxc			# Password Manager
+	keepassxc	     	  	# Password Manager
   
 ];
 
 # =================== YUKI  >>>>>>>>>>>>>>>>>>>>>>>>
 users.users.yuki.packages = with pkgs; [
-	telegram-desktop	# Messenger
-	discord				# Messenger
+	telegram-desktop    	       # Messenger
+	discord			       # Messenger
 ];
 
 # =================== DEV   >>>>>>>>>>>>>>>>>>>>>>>>
