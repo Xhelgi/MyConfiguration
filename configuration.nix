@@ -1,4 +1,3 @@
-# configuration.nix
 { config, lib, pkgs, ... }:
 
 {
@@ -11,13 +10,13 @@ imports =
     ./usersandapps.nix
     ./myconfigs.nix
     ./terminal.nix
+    ./nvim.nix
     ./aliases.nix
     ./energy_use.nix
     ./gui.nix
   ];
-  
+
 # =======================================================
 system.stateVersion = "26.05";
 # =======================================================
 }
-

@@ -1,11 +1,10 @@
-# terminal.nix
 { config, lib, pkgs, ... }:
 
 {
-	
+
 console = {
 	useXkbConfig = true;
-    packages = [ pkgs.terminus_font ];
+	packages = [ pkgs.terminus_font ];
 	font = "ter-v24n";
 	colors = [
 		"1e1e2e" # 0
@@ -24,7 +23,7 @@ console = {
 		"f5c2e7" # 13
 		"94e2d5" # 14
 		"cdd6f4" # 15
-		];
+	];
 };
 
 systemd.services.win-key-prefix = {
@@ -43,13 +42,13 @@ systemd.services.win-key-prefix = {
 programs.tmux = {
 	enable = true;
 	clock24 = true;
-	keyMode = "emacs";
+	keyMode = "vi";
 	terminal = "screen-256color";
 	escapeTime = 0;
 	baseIndex = 1;
 	historyLimit = 20000;
-		
-	extraConfig = 
+
+	extraConfig =
 		let
 			mkBarScript = name: text: pkgs.writeShellScript "tmux-bar-${name}" ''
 				export PATH=${pkgs.lib.makeBinPath (with pkgs; [
@@ -60,12 +59,12 @@ programs.tmux = {
 			info = mkBarScript "info" ''
 				row() { printf '\033[34m%-5s\033[0m %s\n' "$1" "$2"; }
 				row TIME "$(date '+%H:%M:%S  %d.%m.%Y')"
-					b=$(ls -d /sys/class/power_supply/BAT* | head -n1)
+				b=$(ls -d /sys/class/power_supply/BAT* | head -n1)
 				pn=$(cat "$b/power_now" 2>/dev/null)
 				[ -z "$pn" ] && pn=$(awk -v c="$(cat "$b/current_now")" -v v="$(cat "$b/voltage_now")" 'BEGIN { printf "%d", c * v / 1000000 }')
 				row BAT "$(cat "$b/capacity")% $(cat "$b/status"), $(awk -v p="$pn" 'BEGIN { printf "%.1f", p / 1000000 }') W"
-					row CPU "$(awk '{ s += $1; n++ } END { printf "%d MHz avg, load ", s / n / 1000 }' /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq)$(cut -d' ' -f1-3 /proc/loadavg)"
-					dev=$(ip -o route get 1.1.1.1 2>/dev/null | awk '{ for (i = 1; i < NF; i++) if ($i == "dev") { print $(i + 1); exit } }')
+				row CPU "$(awk '{ s += $1; n++ } END { printf "%d MHz avg, load ", s / n / 1000 }' /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq)$(cut -d' ' -f1-3 /proc/loadavg)"
+				dev=$(ip -o route get 1.1.1.1 2>/dev/null | awk '{ for (i = 1; i < NF; i++) if ($i == "dev") { print $(i + 1); exit } }')
 				if [ -z "$dev" ]; then
 					row NET down
 				else
@@ -93,7 +92,7 @@ programs.tmux = {
 		in ''
 			set -s user-keys[0] "\033[34~"
 			set -g prefix User0
-	
+
 			set -g status on
 			set -g status-interval 0
 			set -g status-position bottom
@@ -104,7 +103,6 @@ programs.tmux = {
 			bind i display-popup -E -w 56 -h 10 "${info}"
 
 			bind c command-prompt -p "window name:" "new-window -n '%%'"
-			bind W new-window -n waifu 'waifu anim'
 		'';
 };
 
@@ -180,10 +178,5 @@ programs.bash.interactiveShellInit = ''
 	if [ -z "$DISPLAY" ] && [ -z "$TMUX" ] && [ "$TERM" = "linux" ] && [ "$(tty)" = "/dev/tty1" ]; then
 		exec tmux new-session -A -s main
 	fi
-	if [ -n "$TMUX" ] && [ -z "$WAIFU_SHOWN" ] && [ "$(tmux display -p '#{window_index}')" = "1" ]; then
-		export WAIFU_SHOWN=1
-		waifu auto
-	fi
 '';
-
 }

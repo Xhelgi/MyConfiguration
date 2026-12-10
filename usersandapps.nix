@@ -1,8 +1,7 @@
-# usersandapps.nix
 { config, lib, pkgs, ... }:
 
 {
-	
+
 # ========================USERS========================
 users.users.admin = {
 	isNormalUser = true;
@@ -10,11 +9,11 @@ users.users.admin = {
 };
 users.users.yuki = {
 	isNormalUser = true;
-	extraGroups = [ "it" "networkmanager" "audio" "sound" ];
+	extraGroups = [ "it" "networkmanager" ];
 };
 users.users.dev = {
 	isNormalUser = true;
-	extraGroups = [ "it" "networkmanager" "dialout" "plugdev" "audio" "sound" ];
+	extraGroups = [ "it" "networkmanager" "dialout" "plugdev" ];
 };
 users.users.game = {
 	isNormalUser = true;
@@ -23,28 +22,22 @@ users.users.game = {
 
 
 # ==========================APPS========================
-# ------------------------Editor------------------------
-programs.neovim = {
+# ------------------------Keys--------------------------
+programs.gnupg.agent = {
 	enable = true;
-	viAlias = true;
-};
-
-environment.variables = {
-	EDITOR = "emacs -nw";
-	VISUAL = "emacs -nw";
+	enableSSHSupport = true;
 };
 
 # ---------------------All-User-Apps--------------------
-environment.systemPackages = 
-with pkgs; [
-	
+environment.systemPackages = with pkgs; [
+
 	# GUI >>>>>>>>>>
 		xst			# Console
 		feh			# Background Picture
 		rofi			# Apps Starter
 		xmobar			# StatusBar
-		ghc			# Haskell Compilator
-		
+		ghc			# Haskell Compiler
+
 		geany			# Notepad
 		thunar			# File Manager
 		libreoffice		# Office Pack
@@ -53,74 +46,82 @@ with pkgs; [
 		firefox			# Browser
 		freecad			# FreeCAD CAD-IDE
 	# <<<<<<<<<< GUI
-		
-	
+
 	# SYSTEM >>>>>>>
 		brightnessctl		# Brightness Controller
 		sysstat			# iostat/mpstat/pidstat: CPU & Drive & Process stats
 		pciutils		# Utils for PCIe analyse
-	# <<<<<<< SYSTEM
-		
-		
+		alsa-utils		# aplay/alsamixer\
+		pulsemixer		# audio
+    # <<<<<<< SYSTEM
+
 	# TOOLS >>>>>>>>
-		emacs-nox		# Editor / Best OS
-		git			# Git
+		git			    # Git
 		wget			# Network Access
 		p7zip			# Archivarius
 		bubblewrap		# Sandbox
-		ripgrep			# Search in files (Emacs, nvim Telescope)
-		fd			# Search for files (nvim Telescope)
-	# <<<<<<<< TOOLS	
+		ripgrep			# Search in files (Telescope)
+		fd			    # Search for files (Telescope)
+		gnupg			# GPG-Keys
+		openssh			# SSH-Keys
+		pinentry-curses	# Ask for password (SSH & GPG)
+		maim			# Screenshot
+		xclip			# Clipboard
+		checkstyle		# Checkstyle (KIT)
+        lazygit
+        kicad
+	# <<<<<<<< TOOLS
 
-	# EMACS HELPERS >>>>>>>>
-		emacsPackages.company
-		((emacsPackagesFor emacs-nox).emacsWithPackages (epkgs: [
-			epkgs.treesit-grammars.with-all-grammars
-		]))
-	# <<<<<<<< EMACS HELPERS
-	
 	# BUILD >>>>>>>>
-		gcc			# C compiler + linker (for Rust, Treesitter)
+		gcc			# C compiler + linker
 		gnumake			# make
 		cmake			# build system for C/C++ crates
 	# <<<<<<<< BUILD
-	
-	
+
 	# RUST >>>>>>>>>
-		rustc			# Biba-Boba
-		cargo			# Biba-Boba
-		rust-analyzer		# Biba-Boba
-		rustfmt			# Biba-Boba
-		clippy			# Biba-Boba
+		rustc
+		cargo
+		rust-analyzer
+		rustfmt
+		clippy
 	# <<<<<<<<< RUST
 
 	# JAVA >>>>>>>>>
-		jdk			# Biba-Boba
-		jdt-language-server	# Biba-Boba
-		gradle			# Biba-Boba
+		jdk25
+		jdt-language-server
+		gradle
+		maven
 	# <<<<<<<<< JAVA
+
+    # CTF >>>>>>>>>>
+        (cutter.withPlugins (ps: [ ps.rz-ghidra]))
+        rizin
+        binutils
+        binwalk
+        strace
+        fq
+    # <<<<<<<<<< CTF
 ];
-
-
 # -------------------Private-User-Apps-------------------
-# =================== ADMIN >>>>>>>>>>>>>>>>>>>>>>>>
 users.users.admin.packages = with pkgs; [
-	keepassxc	     	  	# Password Manager
-  
+	keepassxc		# Password Manager
 ];
 
-# =================== YUKI  >>>>>>>>>>>>>>>>>>>>>>>>
 users.users.yuki.packages = with pkgs; [
-	telegram-desktop    	       # Messenger
-	discord			       # Messenger
+	telegram-desktop	# Messenger
+	discord			# Messenger
 ];
 
-# =================== DEV   >>>>>>>>>>>>>>>>>>>>>>>>
 users.users.dev.packages = with pkgs; [ ];
 
-# =================== GAME  >>>>>>>>>>>>>>>>>>>>>>>>
 users.users.game.packages = with pkgs; [
-	bottles				# .exe runner 
+	bottles			# .exe runner
+	steam
 ];
+
+# ===> For Steam
+hardware.graphics.enable32Bit = true;
+hardware.steam-hardware.enable = true;
+# For Steam <=== 
 
 }

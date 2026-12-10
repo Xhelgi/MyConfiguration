@@ -6,17 +6,22 @@
 environment.shellAliases = {
 		
 	# ============================== Power Settings
-	power-max = "sudo tlp ac && echo 'Режим производительности ВКЛ'";
-	power-save = "sudo tlp bat && echo 'Режим экономии ВКЛ'";
-	power-stat = "cat /sys/firmware/acpi/platform_profile && cat /sys/class/power_supply/BAT0/power_now";
+	pmax = "sudo tlp ac && echo 'Режим производительности ВКЛ'";
+	pmin = "sudo tlp bat && echo 'Режим экономии ВКЛ'";
+	pstat = "cat /sys/firmware/acpi/platform_profile && cat /sys/class/power_supply/BAT0/power_now";
 		
 	# ============================== Start GUI
 	sx = "gui";
 		
 	# ============================== Brightness Control
-	up = "brightnessctl set +10%";
-	dn = "brightnessctl set 10%-";
-	
+	lup = "brightnessctl set +10%";
+	ldn = "brightnessctl set 10%-";
+		
+	# ============================== Audio Control
+	aup = "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+";
+	adn = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
+	amute = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+	mix = "pulsemixer";
 };
 
 }

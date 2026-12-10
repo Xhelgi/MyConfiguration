@@ -1,16 +1,11 @@
-# energy_use.nix
 { config, lib, pkgs, ... }:
 
 {
-	
+
 services.udev.extraRules = ''
 	ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{remove}="1"
 '';
 
-boot.extraModprobeConfig = ''
-	options snd_hda_intel power_save=1 power_save_controller=Y
-'';
-	
 services.power-profiles-daemon.enable = false;
 
 services.tlp = {
@@ -26,17 +21,21 @@ services.tlp = {
 		CPU_BOOST_ON_BAT = 0;
 		PLATFORM_PROFILE_ON_BAT = "low-power";
 
+		SOUND_POWER_SAVE_ON_AC = 0;
+		SOUND_POWER_SAVE_ON_BAT = 1;
+		SOUND_POWER_SAVE_CONTROLLER = "Y";
+
 		USB_AUTOSUSPEND = 1;
 	};
 };
-	
+
 systemd.tmpfiles.rules = [
 	"w /sys/class/graphics/fbcon/cursor_blink - - - - 0"
 ];
 
 boot.kernelParams = [
 	"nmi_watchdog=0"
-	"consoleblank=60" 
+	"consoleblank=60"
 	"intel_idle.max_cstate=9"
 ];
 
