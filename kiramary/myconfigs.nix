@@ -1,17 +1,8 @@
 # myconfigs.nix
 { config, lib, pkgs, ... }:
 
-let
-	initEnv = pkgs.writeShellScript "init-env" ''
-		export PATH=${pkgs.coreutils}/bin:$PATH
-		mkdir -p "$HOME/.config/nix" "$HOME/.local/share" "$HOME/.local/state/bash"
-		${lib.concatStrings (lib.mapAttrsToList (name: f: ''
-			[ -f "$HOME/.config/nix/${name}" ] || install -m ${f.mode} ${f.src} "$HOME/.config/nix/${name}"
-		'') config.my.defaultConfigs)}
-	'';
-in
 {
-  
+
 options.my = {
     defaultConfigs = lib.mkOption {
 		description = "Файлы, которые копируются в ~/.config/nix, если их там ещё нет.";
@@ -23,23 +14,20 @@ options.my = {
 			};
 		});
     };
-    
-    initEnv = lib.mkOption {
-		description = "Скрипт, создающий каталоги и дефолтные конфиги.";
-		type = lib.types.package;
-		internal = true;
-		readOnly = true;
-    };
-
 };
 
 config = {
-    my.initEnv = initEnv;
-
-    systemd.user.tmpfiles.rules = [
-		"d %h/.local/share      0755 - - -"
-		"d %h/.local/state/bash 0755 - - -"
-    ];
+    # Каталоги + копирование дефолтных конфигов при старте пользовательской сессии
+    # (тип "C" копирует файл только если его ещё нет, т.е. твои правки не затираются)
+    systemd.user.tmpfiles.rules =
+		[
+			"d %h/.config/nix       0755 - - -"
+			"d %h/.local/share      0755 - - -"
+			"d %h/.local/state/bash 0755 - - -"
+		]
+		++ lib.mapAttrsToList
+			(name: f: "C %h/.config/nix/${name} 0${f.mode} - - - ${f.src}")
+			config.my.defaultConfigs;
 
     environment.sessionVariables = rec {
 		XDG_CONFIG_HOME = "$HOME/.config";

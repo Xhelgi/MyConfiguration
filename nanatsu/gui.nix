@@ -52,7 +52,8 @@ let
 		*color0:     #45475a
 		*color1:     #f38ba8
 		*color2:     #a6e3a1
-	'';
+	    font:        JetBrains Mono:size=14:antialias=true
+    '';
 
 	defaultXmobarrc = pkgs.writeText "default-xmobarrc" ''
 		Config { font = "xft:Sans-10"
@@ -122,7 +123,8 @@ let
 	defaultAutostart = pkgs.writeScript "default-autostart" ''
 		#!/bin/sh
 		xsetroot -solid "#1e1e2e"
-	'';
+        feh --bg-scale --randomize ~/2_temp/wallpapers/
+    '';
 in
 {
 
@@ -148,6 +150,7 @@ services.displayManager.ly = {
 	enable = true;
 	settings = {
 		animation = "doom";
+        animation_frame_delay = 80;
 		clock = "%a %d.%m.%Y  %H:%M";
 	};
 };

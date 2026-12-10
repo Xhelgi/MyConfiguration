@@ -61,6 +61,7 @@ hardware.graphics.enable = true;
 
 # ========================FONTS=========================
 fonts.packages = with pkgs; [
+	jetbrains-mono			# "JetBrains Mono" (xst)
 	nerd-fonts.jetbrains-mono
 	nerd-fonts.fira-code
 	noto-fonts
