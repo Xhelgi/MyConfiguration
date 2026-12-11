@@ -27,6 +27,10 @@ programs.gnupg.agent = {
 	enable = true;
 	enableSSHSupport = true;
 };
+services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+};
 
 # ---------------------All-User-Apps--------------------
 environment.systemPackages = with pkgs; [
